@@ -5,3 +5,6 @@ coverage/
 dist/
 build/
 *.log
+*.7z
+*.zip
+*.rar
