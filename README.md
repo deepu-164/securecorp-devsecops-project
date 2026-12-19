@@ -1,96 +1,37 @@
-# SecureCorp DevSecOps Project
+# SecureCorp API
 
-SecureCorp is an enterprise-grade backend application designed to demonstrate practical skills in:
+A secure user management REST API built with Node.js, Express.js and PostgreSQL. It covers authentication, access control, audit logging, and automated security scanning in CI.
 
-- Node.js
-- Express.js
-- PostgreSQL
-- REST APIs
-- JWT Authentication
-- Role Based Access Control (RBAC)
-- Docker
-- Terraform
-- AWS
-- DevSecOps
-- OWASP Security Testing
+## Features
 
-## Project Goals
+### Authentication and access control
+- JWT access tokens (15 minutes) and refresh tokens (7 days)
+- Role-based access control for admin routes
+- Password hashing with bcrypt
+- Account lockout for 15 minutes after repeated failed logins
+- Password reset by email
 
-- Build a production-style backend application
-- Learn secure coding practices
-- Perform security assessments and pentesting
-- Deploy infrastructure using Terraform
-- Automate deployments using CI/CD
+### Security and monitoring
+- Rate limiting on sensitive routes
+- Security headers with Helmet
+- Registration input validation
+- Audit logs with search and pagination
+- Request and error logging with Winston and Morgan
 
-## Planned Features
+### Admin
+- User search, update, soft delete and restore
+- Dashboard statistics
 
-### Authentication
-- User Registration
-- User Login
-- Password Hashing
-- JWT Authentication
+## CI/CD
+GitHub Actions workflows:
+- **Semgrep** and **SonarCloud:** code analysis
+- **Gitleaks:** secret scanning
+- **Trivy:** Docker image scanning
+- **OWASP Dependency Check:** vulnerable dependencies
+- **Deployment:** AWS EC2 over SSH
 
-### User Management
-- Admin Management
-- Employee Management
-- Role Based Access Control
+## Tech stack
+Node.js, Express.js, PostgreSQL, Docker, Nginx, GitHub Actions, AWS EC2, Swagger
 
-### Security
-- Audit Logs
-- Security Monitoring
-- OWASP Top 10 Testing
-- Vulnerability Remediation
-
-### Infrastructure
-- Docker Containers
-- PostgreSQL Database
-- AWS Deployment
-- Terraform Infrastructure
-
-## Learning Objectives
-
-This project is built as a complete hands-on learning platform for:
-
-- Backend Development
-- Cloud Computing
-- DevOps
-- DevSecOps
-- Application Security
-- Pentesting
-
----
-Project under active development
-
-## Current Features
-
-- User Registration
-- User Login
-- JWT Authentication
-- Password Hashing (bcrypt)
-- Protected Routes
-- PostgreSQL Integration
-- Environment Variable Configuration
-
-## Security Features
-
-- JWT Authentication
-- Password Hashing
-- Protected APIs
-- Secure Environment Variables.
-
-## Environment Variables
-
-Create a `.env` file in the project root.
-
-```env
-PORT=3000
-
-
-DB_HOST=localhost
-DB_PORT=5432
-DB_USER=postgres
-DB_PASSWORD=your_password
-DB_NAME=securecorp
-
-JWT_SECRET=your_secret_key
-```
+## API documentation
+With the app running, open `http://localhost:3000/api-docs`.
